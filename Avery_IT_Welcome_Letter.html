@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Avery Healthcare – IT Welcome Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:      #006D8F;
+      --brand-dark: #005570;
+      --brand-light:#e6f3f7;
+      --text:       #3a3a3a;
+      --muted:      #777;
+      --border:     #d8e8ed;
+    }
+
+    body {
+      font-family: 'Nunito Sans', Arial, sans-serif;
+      font-weight: 300;
+      background: #eef2f3;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* ── Page ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 30px auto;
+      background: #fff;
+      box-shadow: 0 6px 32px rgba(0,0,0,0.13);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #fff;
+      padding: 26px 44px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header img.logo {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .header-right .dept {
+      font-family: 'Nunito Sans', Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .header-right .tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Accent stripe ── */
+    .stripe {
+      height: 4px;
+      background: linear-gradient(90deg, var(--brand) 0%, #7bbfd4 100%);
+    }
+
+    /* ── Body ── */
+    .body {
+      padding: 38px 44px 44px;
+      flex: 1;
+    }
+
+    .date {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 26px;
+      font-weight: 400;
+    }
+
+    .salutation {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--brand);
+      margin-bottom: 18px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      font-size: 13.5px;
+      color: #444;
+      font-weight: 300;
+    }
+
+    /* ── Contact callout ── */
+    .contact-block {
+      background: var(--brand-light);
+      border-left: 4px solid var(--brand);
+      padding: 14px 20px;
+      margin: 20px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .contact-block p {
+      margin: 4px 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .contact-block strong {
+      color: var(--brand);
+      font-weight: 700;
+      display: inline-block;
+      width: 52px;
+    }
+
+    /* ── Section heading ── */
+    .section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--brand);
+      margin: 22px 0 12px;
+      letter-spacing: 0.2px;
+    }
+
+    /* ── Support table ── */
+    .table-wrapper {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    thead tr {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    thead th {
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-family: 'Nunito Sans', Arial, sans-serif;
+    }
+
+    tbody tr:nth-child(odd)  { background: var(--brand-light); }
+    tbody tr:nth-child(even) { background: #fff; }
+
+    tbody td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      color: #444;
+      font-weight: 300;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--brand);
+      white-space: nowrap;
+    }
+
+    /* ── Sign-off ── */
+    .signoff {
+      margin-top: 28px;
+    }
+
+    .signoff p { margin-bottom: 4px; }
+
+    .signoff .sig-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--brand);
+      margin-top: 10px;
+    }
+
+    .signoff .sig-dept {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--brand);
+      padding: 14px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer span {
+      color: rgba(255,255,255,0.82);
+      font-size: 11px;
+      letter-spacing: 0.4px;
+    }
+
+    .footer .footer-tagline {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    @media print {
+      body { background: none; }
+      .page { margin: 0; box-shadow: none; width: 100%; min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header with real Avery logo -->
+    <div class="header">
+      <img
+        class="logo"
+        src="https://www.averyhealthcare.co.uk/wp-content/uploads/2026/04/Avery-Logo-Blue-RBG-1-1-1.png"
+        alt="Avery Healthcare"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+      >
+      <!-- Fallback SVG if logo can't load (e.g. offline) -->
+      <svg id="logo-fallback" style="display:none" width="140" height="48" viewBox="0 0 280 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="44" font-family="Georgia,serif" font-size="40" font-weight="600" fill="#006D8F" letter-spacing="1">Avery</text>
+      </svg>
+      <div class="header-right">
+        <div class="dept">Information Technology</div>
+        <div class="tagline">Making Things Happen</div>
+      </div>
+    </div>
+
+    <div class="stripe"></div>
+
+    <!-- Letter body -->
+    <div class="body">
+
+      <div class="salutation">Dear New Colleague,</div>
+
+      <p>On behalf of the IT team, welcome to Avery Healthcare — we are delighted to have you on board.</p>
+
+      <p>Inside this box you will find your laptop, charger, and mouse. Your login credentials have been sent to your line manager, who will be able to provide these to you directly. Any additional account information will be sent to your inbox.</p>
+
+      <p>Should you require IT support at any time, please do not hesitate to contact us using the details below:</p>
+
+      <div class="contact-block">
+        <p><strong>Email</strong> support@averyhealthcare.co.uk</p>
+        <p><strong>Phone</strong> 01604 698420</p>
+      </div>
+
+      <p>Please note that a number of systems used across the organisation are supported directly by their respective suppliers or internal departments. For your reference, a full list of these systems and their support contacts is provided below:</p>
+
+      <div class="section-heading">System Support Contacts</div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Support Contact Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>MCM</td><td>Please contact your line manager for MCM support details.</td></tr>
+            <tr><td>Med E-Care</td><td>support@mede-care.com &nbsp;·&nbsp; 0161 323 4576</td></tr>
+            <tr><td>Radar</td><td>radarquiries@averyhealthcare.co.uk</td></tr>
+            <tr><td>Fusion</td><td>info@fusioncare.com &nbsp;·&nbsp; 01133 979555</td></tr>
+            <tr><td>eMar</td><td>Please contact your line manager for eMar support details.</td></tr>
+            <tr><td>Power Apps / Power BI</td><td>appsupport@averyhealthcare.co.uk</td></tr>
+            <tr><td>BlueBox (Printer Management)</td><td>helpdesk@bluebox.co.uk &nbsp;·&nbsp; 02036 034390</td></tr>
+            <tr><td>Tribepad</td><td>recruitment@averyhealthcare.co.uk</td></tr>
+            <tr><td>YourHippo</td><td>trainingadmin@averyhealthcare.co.uk</td></tr>
+            <tr><td>Sona</td><td>sonapayroll@averyhealthcare.co.uk</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>If you are unsure which team to contact for a particular issue, please reach out to the IT department and we will be happy to direct your query accordingly.</p>
+
+      <p>We hope you settle in quickly and wish you every success in your new role.</p>
+
+      <div class="signoff">
+        <p>Kind regards,</p>
+        <p class="sig-name">The IT Department</p>
+        <p class="sig-dept">Avery Healthcare</p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <span>support@averyhealthcare.co.uk &nbsp;·&nbsp; 01604 698420</span>
+      <span class="footer-tagline">Making Things Happen</span>
+    </div>
+
+  </div>
+</body>
+</html>
